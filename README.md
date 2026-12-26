@@ -59,17 +59,24 @@ npm install
 npm run dev
 ```
 
-## Deployment Variables
+## Free Deployment
 
-Railway:
+Predictions only cover completed seasons, so they do not change between model
+versions. The live site serves them as static JSON and needs no backend,
+database, or environment variables.
 
-- `DATABASE_URL`
-- `FRONTEND_URL`
-- `ENVIRONMENT=production`
+After retraining, refresh the exported files and commit them:
 
-Vercel:
+```powershell
+cd backend
+python -m app.scripts.export_static
+```
 
-- `VITE_API_URL`
+On Vercel, set the project's root directory to `frontend`. Every push to `main`
+redeploys the site.
+
+To use the FastAPI backend instead, set `VITE_LIVE_API_URL` to its URL.
+Docker Compose already does this.
 
 ## Current Limitations
 
